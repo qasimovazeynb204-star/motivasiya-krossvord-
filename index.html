@@ -1,0 +1,1537 @@
+```html
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psixologiya və Sosial İş Krossvordu — İnteraktiv Tapmaca</title>
+  <meta name="description" content="Sosial iş və davranış dəyişikliyi mövzusunda 10 suallıq interaktiv Azərbaycan krossvordu." />
+
+  <!-- Open Graph / Link paylaşımı üçün meta teqlər -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Psixologiya və Sosial İş Krossvordu" />
+  <meta property="og:description" content="10 suallıq interaktiv krossvordu onlayn həll edin." />
+  <meta property="og:locale" content="az_AZ" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-hover: #047857;
+      --success-soft: #d1fae5;
+      --success-text: #065f46;
+      --warning: #d97706;
+      --warning-hover: #b45309;
+      --warning-soft: #fef3c7;
+      --warning-text: #92400e;
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
+      --danger-text: #9f1239;
+      --grid-bg: #1e293b;
+      --block-bg: #0f172a;
+      --selected-bg: #fde047;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.75rem;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .progress-pill {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .progress-pill span:first-child {
+      color: var(--text-muted);
+    }
+
+    .progress-pill strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 0.75rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Status / Celebration Banner */
+    .banner-wrap {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0.9rem 1rem 0;
+    }
+
+    .banner-wrap.hidden {
+      display: none;
+    }
+
+    .banner {
+      border-radius: 0.9rem;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border: 1px solid transparent;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .banner.success {
+      background: var(--success-soft);
+      border-color: #a7f3d0;
+      color: var(--success-text);
+    }
+
+    .banner.warning {
+      background: var(--warning-soft);
+      border-color: #fde68a;
+      color: var(--warning-text);
+    }
+
+    .banner.info {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: #3730a3;
+    }
+
+    .banner-content {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .banner-icon {
+      font-size: 1.4rem;
+    }
+
+    .banner-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .banner-desc {
+      font-size: 0.8rem;
+      opacity: 0.92;
+    }
+
+    .banner-close {
+      background: transparent;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: inherit;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.5rem;
+    }
+
+    .banner-close:hover {
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Main Grid Layout */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.1rem 1rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      main {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .board-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+
+    /* Active Clue Banner */
+    .active-clue-bar {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 0.9rem;
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.18);
+    }
+
+    .active-clue-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .active-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.25rem 0.55rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    .active-text {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .btn-dir {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      border-radius: 0.65rem;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .btn-dir:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Crossword Board Container */
+    .board-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .cw-grid {
+      display: grid;
+      gap: 2px;
+      background: var(--grid-bg);
+      padding: 2px;
+      border-radius: 0.6rem;
+      user-select: none;
+    }
+
+    .cw-block {
+      background: var(--block-bg);
+      border-radius: 2px;
+    }
+
+    .cw-cell {
+      position: relative;
+      background: #ffffff;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.08s ease;
+    }
+
+    .cw-cell:hover {
+      background: #eef2ff;
+    }
+
+    .cw-cell.in-word {
+      background: #e0e7ff;
+    }
+
+    .cw-cell.status-correct {
+      background: var(--success-soft);
+      color: var(--success-text);
+    }
+
+    .cw-cell.status-wrong {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+    }
+
+    .cw-cell.status-revealed {
+      background: var(--warning-soft);
+      color: var(--warning-text);
+    }
+
+    .cw-cell.selected {
+      background: var(--selected-bg) !important;
+      color: #0f172a !important;
+      outline: 2px solid var(--primary);
+      z-index: 2;
+    }
+
+    .cw-num {
+      position: absolute;
+      top: 1px;
+      left: 2px;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1;
+      color: #475569;
+      pointer-events: none;
+    }
+
+    .cw-letter {
+      font-weight: 800;
+      line-height: 1;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    /* Azerbaijani Quick Letters Bar */
+    .az-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .az-bar-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .az-keys {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .az-key-btn {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .az-key-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .az-key-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Action Buttons Row */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    @media (min-width: 600px) {
+      .controls-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .btn-action {
+      border: none;
+      border-radius: 0.75rem;
+      padding: 0.7rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .btn-check {
+      background: var(--success);
+      color: #fff;
+    }
+    .btn-check:hover {
+      background: var(--success-hover);
+    }
+
+    .btn-hint {
+      background: var(--warning);
+      color: #fff;
+    }
+    .btn-hint:hover {
+      background: var(--warning-hover);
+    }
+
+    .btn-reveal {
+      background: #1e293b;
+      color: #fff;
+    }
+    .btn-reveal:hover {
+      background: #0f172a;
+    }
+
+    .btn-reset {
+      background: var(--surface);
+      color: var(--danger);
+      border: 1px solid var(--border);
+    }
+    .btn-reset:hover {
+      background: var(--danger-soft);
+      border-color: #fecdd3;
+    }
+
+    /* Clues Sidebar */
+    .clues-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 960px) {
+      .clues-panel {
+        max-height: calc(100vh - 6.5rem);
+        overflow-y: auto;
+      }
+    }
+
+    .clue-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--surface-muted);
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .clue-section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .dot-across { background: var(--primary); }
+    .dot-down { background: var(--success); }
+
+    .clue-count {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .clue-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .clue-item {
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.7rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      transition: all 0.12s ease;
+    }
+
+    .clue-item:hover {
+      background: var(--surface-muted);
+    }
+
+    .clue-item.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: #1e1b4b;
+    }
+
+    .clue-item.solved {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: var(--text-muted);
+    }
+
+    .clue-num-badge {
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 0.45rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text);
+    }
+
+    .clue-item.active .clue-num-badge {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .clue-item.solved .clue-num-badge {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .clue-item.solved .clue-text-span {
+      text-decoration: line-through;
+    }
+
+    .clue-len {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 0.25rem;
+    }
+
+    .hidden-capture {
+      position: fixed;
+      opacity: 0;
+      pointer-events: none;
+      top: -9999px;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Yuxarı Başlıq -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">K</div>
+        <div>
+          <h1>Psixologiya və Sosial İş Krossvordu</h1>
+          <p>Davranış dəyişikliyi və motivasiya mövzusu (10 sual)</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="progress-pill">
+          <span>Tamamlanıb:</span>
+          <strong id="progress-text">0 / 10</strong>
+        </div>
+        <button id="btn-layout-regen" class="btn-ghost" title="Krossvord torunu fərqli formada yenidən qur">
+          ↻ Yenidən qur
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bildiriş və Təbrik Paneli -->
+  <div id="status-banner" class="banner-wrap hidden">
+    <div id="status-banner-inner" class="banner info">
+      <div class="banner-content">
+        <span id="status-icon" class="banner-icon">🎉</span>
+        <div>
+          <div id="status-title" class="banner-title"></div>
+          <div id="status-desc" class="banner-desc"></div>
+        </div>
+      </div>
+      <button id="status-close" class="banner-close" aria-label="Bağla">✕</button>
+    </div>
+  </div>
+
+  <!-- Əsas İş Sahəsi -->
+  <main>
+    <!-- Sol Sütun: Aktiv sual + Krossvord toru + Klaviatura + Düymələr -->
+    <section class="board-column">
+      <div class="active-clue-bar">
+        <div class="active-clue-info">
+          <span id="active-clue-badge" class="active-badge">1 ÜFÜQİ</span>
+          <p id="active-clue-text" class="active-text">Başlamaq üçün xanaya və ya suala klikləyin.</p>
+        </div>
+        <button id="btn-toggle-dir" class="btn-dir" title="İstiqaməti dəyiş">⇄ Dəyiş</button>
+      </div>
+
+      <div class="board-card">
+        <div id="grid-wrapper"></div>
+      </div>
+
+      <div class="az-bar">
+        <span class="az-bar-label">Azərbaycan hərfləri:</span>
+        <div id="az-keys" class="az-keys"></div>
+      </div>
+
+      <div class="controls-grid">
+        <button id="btn-check" class="btn-action btn-check">✓ Cavabları yoxla</button>
+        <button id="btn-hint" class="btn-action btn-hint">💡 İpucu ver</button>
+        <button id="btn-reveal" class="btn-action btn-reveal">👁 Cavabları göstər</button>
+        <button id="btn-reset" class="btn-action btn-reset">✕ Təmizlə</button>
+      </div>
+    </section>
+
+    <!-- Sağ Sütun: Üfüqi və Şaquli Suallar -->
+    <aside class="clues-panel">
+      <div>
+        <div class="clue-section-header">
+          <h2 class="clue-section-title">
+            <span class="dot dot-across"></span>
+            Üfüqi (Across)
+          </h2>
+          <span id="across-count" class="clue-count"></span>
+        </div>
+        <ul id="across-clues" class="clue-list"></ul>
+      </div>
+
+      <div>
+        <div class="clue-section-header">
+          <h2 class="clue-section-title">
+            <span class="dot dot-down"></span>
+            Şaquli (Down)
+          </h2>
+          <span id="down-count" class="clue-count"></span>
+        </div>
+        <ul id="down-clues" class="clue-list"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. SUALLAR VƏ CAVABLAR (10 SUAL)
+    // =========================================================================
+    const RAW_ENTRIES = [
+      { id: 1, answer: "MOTİVASİYA", clue: "İnsanı müəyyən məqsədə çatmaq üçün hərəkətə keçirən psixoloji amil nədir?" },
+      { id: 2, answer: "ÖZÜNƏEFFEKTİVLİK", clue: "Şəxsin öz bacarıqları ilə müəyyən nəticə əldə edə biləcəyinə inanması necə adlanır?" },
+      { id: 3, answer: "DÜŞÜNMƏ", clue: "İnsan dəyişməyin vacibliyini anlayır, lakin hələ qərar verməyibsə, hansı mərhələdədir?" },
+      { id: 4, answer: "MOTİVASİONMÜSAHİBƏ", clue: "Sosial işçinin müraciətçidə dəyişiklik istəyini gücləndirmək üçün apardığı xüsusi söhbət üsulu nədir?" },
+      { id: 5, answer: "MANEƏLƏR", clue: "Şəxsin dəyişiklik etmək istəyinə baxmayaraq qarşılaşdığı çətinliklər necə adlanır?" },
+      { id: 6, answer: "ÖZÜNƏNƏZARƏT", clue: "İnsanın öz davranışını və emosiyalarını idarə etmə bacarığı nədir?" },
+      { id: 7, answer: "SAXLANMA", clue: "Əldə edilmiş müsbət davranışın uzun müddət davam etdirilməsi necə adlanır?" },
+      { id: 8, answer: "AMBİVALENTLİK", clue: "Şəxsin eyni zamanda həm dəyişmək istəməsi, həm də dəyişiklikdən çəkinməsi hansı vəziyyətdir?" },
+      { id: 9, answer: "EMPATİYA", clue: "Başqa bir insanın hiss və düşüncələrini anlamaq bacarığı nədir?" },
+      { id: 10, answer: "FƏALİYYƏT", clue: "Şəxsin qərar qəbul etdikdən sonra davranışını dəyişdirmək üçün konkret addımlar atdığı mərhələ hansıdır?" }
+    ];
+
+    const AZ_SPECIAL_CHARS = ["Ə", "Ğ", "I", "İ", "Ö", "Ş", "Ü", "Ç"];
+    const AZ_ALLOWED_REGEX = /^[A-ZƏİÖÜŞÇĞ]$/;
+
+    // Azərbaycan əlifbasına uyğun böyük hərf çevrilməsi (i -> İ, ı -> I)
+    function toAzUpper(char) {
+      if (!char) return "";
+      if (char === "i" || char === "İ") return "İ";
+      if (char === "ı" || char === "I") return "I";
+      if (char === "ə" || char === "Ə") return "Ə";
+      if (char === "ö" || char === "Ö") return "Ö";
+      if (char === "ü" || char === "Ü") return "Ü";
+      if (char === "ş" || char === "Ş") return "Ş";
+      if (char === "ç" || char === "Ç") return "Ç";
+      if (char === "ğ" || char === "Ğ") return "Ğ";
+      return char.toUpperCase();
+    }
+
+    // =========================================================================
+    // 2. KROSSVORD TORUNUN QURULMASI (Bütün 10 sözün kəsişməsini təmin edir)
+    // =========================================================================
+    function generateCrossword(entries, seedOffset = 0) {
+      const sorted = [...entries].sort((a, b) => b.answer.length - a.answer.length);
+      if (seedOffset > 0 && sorted.length > 2) {
+        const swapIdx = seedOffset % 3;
+        if (swapIdx > 0) {
+          [sorted[0], sorted[swapIdx]] = [sorted[swapIdx], sorted[0]];
+        }
+      }
+
+      const GRID_SIZE = 44;
+      const center = Math.floor(GRID_SIZE / 2);
+
+      function tryBuild(wordList) {
+        const grid = Array.from({ length: GRID_SIZE }, () =>
+          Array.from({ length: GRID_SIZE }, () => null)
+        );
+        const placed = [];
+
+        function canPlace(word, row, col, dir) {
+          const dr = dir === "across" ? 0 : 1;
+          const dc = dir === "across" ? 1 : 0;
+          const len = word.length;
+
+          const endR = row + dr * (len - 1);
+          const endC = col + dc * (len - 1);
+          if (row < 1 || col < 1 || endR >= GRID_SIZE - 1 || endC >= GRID_SIZE - 1) {
+            return -1;
+          }
+
+          if (grid[row - dr][col - dc] !== null || grid[endR + dr][endC + dc] !== null) {
+            return -1;
+          }
+
+          let intersections = 0;
+
+          for (let i = 0; i < len; i++) {
+            const r = row + dr * i;
+            const c = col + dc * i;
+            const ch = word[i];
+            const existing = grid[r][c];
+
+            if (existing !== null) {
+              if (existing.char !== ch) return -1;
+              if (dir === "across" && existing.acrossId !== null) return -1;
+              if (dir === "down" && existing.downId !== null) return -1;
+              intersections++;
+            } else {
+              if (dir === "across") {
+                if (grid[r - 1][c] !== null || grid[r + 1][c] !== null) return -1;
+              } else {
+                if (grid[r][c - 1] !== null || grid[r][c + 1] !== null) return -1;
+              }
+            }
+          }
+
+          return intersections;
+        }
+
+        function placeWord(entry, row, col, dir) {
+          const dr = dir === "across" ? 0 : 1;
+          const dc = dir === "across" ? 1 : 0;
+          for (let i = 0; i < entry.answer.length; i++) {
+            const r = row + dr * i;
+            const c = col + dc * i;
+            if (!grid[r][c]) {
+              grid[r][c] = { char: entry.answer[i], acrossId: null, downId: null };
+            }
+            if (dir === "across") grid[r][c].acrossId = entry.id;
+            else grid[r][c].downId = entry.id;
+          }
+          placed.push({ ...entry, row, col, dir });
+        }
+
+        const first = wordList[0];
+        const startCol = Math.max(2, center - Math.floor(first.answer.length / 2));
+        placeWord(first, center, startCol, "across");
+
+        const remaining = wordList.slice(1);
+        let progress = true;
+
+        while (remaining.length > 0 && progress) {
+          progress = false;
+          let bestChoice = null;
+
+          for (let wIdx = 0; wIdx < remaining.length; wIdx++) {
+            const candidate = remaining[wIdx];
+            const candidatesForWord = [];
+
+            for (let r = 1; r < GRID_SIZE - 1; r++) {
+              for (let c = 1; c < GRID_SIZE - 1; c++) {
+                const cell = grid[r][c];
+                if (!cell) continue;
+
+                for (let i = 0; i < candidate.answer.length; i++) {
+                  if (candidate.answer[i] !== cell.char) continue;
+
+                  const startC = c - i;
+                  const interAcross = canPlace(candidate.answer, r, startC, "across");
+                  if (interAcross > 0) {
+                    const distCenter = Math.abs(r - center) + Math.abs(startC + candidate.answer.length / 2 - center);
+                    candidatesForWord.push({
+                      wIdx,
+                      entry: candidate,
+                      row: r,
+                      col: startC,
+                      dir: "across",
+                      score: interAcross * 100 - distCenter
+                    });
+                  }
+
+                  const startR = r - i;
+                  const interDown = canPlace(candidate.answer, startR, c, "down");
+                  if (interDown > 0) {
+                    const distCenter = Math.abs(startR + candidate.answer.length / 2 - center) + Math.abs(c - center);
+                    candidatesForWord.push({
+                      wIdx,
+                      entry: candidate,
+                      row: startR,
+                      col: c,
+                      dir: "down",
+                      score: interDown * 100 - distCenter
+                    });
+                  }
+                }
+              }
+            }
+
+            if (candidatesForWord.length > 0) {
+              candidatesForWord.sort((a, b) => b.score - a.score);
+              const top = candidatesForWord[0];
+              if (!bestChoice || top.score > bestChoice.score) {
+                bestChoice = top;
+              }
+            }
+          }
+
+          if (bestChoice) {
+            placeWord(bestChoice.entry, bestChoice.row, bestChoice.col, bestChoice.dir);
+            remaining.splice(bestChoice.wIdx, 1);
+            progress = true;
+          }
+        }
+
+        if (placed.length !== wordList.length) return null;
+
+        let minR = GRID_SIZE, maxR = 0, minC = GRID_SIZE, maxC = 0;
+        for (let r = 0; r < GRID_SIZE; r++) {
+          for (let c = 0; c < GRID_SIZE; c++) {
+            if (grid[r][c]) {
+              if (r < minR) minR = r;
+              if (r > maxR) maxR = r;
+              if (c < minC) minC = c;
+              if (c > maxC) maxC = c;
+            }
+          }
+        }
+
+        const rows = maxR - minR + 1;
+        const cols = maxC - minC + 1;
+        const croppedGrid = Array.from({ length: rows }, (_, r) =>
+          Array.from({ length: cols }, (_, c) => {
+            const cell = grid[minR + r][minC + c];
+            if (!cell) return null;
+            return {
+              r,
+              c,
+              solution: cell.char,
+              userVal: "",
+              status: "neutral",
+              number: null,
+              words: []
+            };
+          })
+        );
+
+        const adjustedWords = placed.map((w) => ({
+          ...w,
+          row: w.row - minR,
+          col: w.col - minC,
+          number: 0
+        }));
+
+        let currentNumber = 1;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const startingWords = adjustedWords.filter((w) => w.row === r && w.col === c);
+            if (startingWords.length > 0) {
+              croppedGrid[r][c].number = currentNumber;
+              startingWords.forEach((w) => {
+                w.number = currentNumber;
+              });
+              currentNumber++;
+            }
+          }
+        }
+
+        adjustedWords.forEach((w) => {
+          const dr = w.dir === "across" ? 0 : 1;
+          const dc = w.dir === "across" ? 1 : 0;
+          for (let i = 0; i < w.answer.length; i++) {
+            const cell = croppedGrid[w.row + dr * i][w.col + dc * i];
+            cell.words.push(w);
+          }
+        });
+
+        return {
+          rows,
+          cols,
+          grid: croppedGrid,
+          words: adjustedWords.sort((a, b) => a.number - b.number)
+        };
+      }
+
+      const attempts = [
+        sorted,
+        [...sorted].reverse(),
+        [sorted[1], sorted[0], ...sorted.slice(2)],
+        [sorted[2], sorted[0], sorted[1], ...sorted.slice(3)],
+        [sorted[3], ...sorted.slice(0, 3), ...sorted.slice(4)]
+      ];
+
+      for (const order of attempts) {
+        const res = tryBuild(order);
+        if (res) return res;
+      }
+
+      for (let t = 0; t < 30; t++) {
+        const shuffled = [...entries].sort(() => Math.random() - 0.5);
+        const res = tryBuild(shuffled);
+        if (res) return res;
+      }
+
+      return tryBuild(sorted);
+    }
+
+    // =========================================================================
+    // 3. İNTERAKTİV İDARƏETMƏ VƏ UI YENİLƏNMƏSİ
+    // =========================================================================
+    let seedCounter = 0;
+    let puzzle = generateCrossword(RAW_ENTRIES, seedCounter);
+    let selectedCell = null;
+    let activeDir = "across";
+    let hasCelebrated = false;
+
+    const gridWrapper = document.getElementById("grid-wrapper");
+    const acrossCluesEl = document.getElementById("across-clues");
+    const downCluesEl = document.getElementById("down-clues");
+    const acrossCountEl = document.getElementById("across-count");
+    const downCountEl = document.getElementById("down-count");
+    const activeBadgeEl = document.getElementById("active-clue-badge");
+    const activeTextEl = document.getElementById("active-clue-text");
+    const progressTextEl = document.getElementById("progress-text");
+    const statusBanner = document.getElementById("status-banner");
+    const statusBannerInner = document.getElementById("status-banner-inner");
+    const statusIcon = document.getElementById("status-icon");
+    const statusTitle = document.getElementById("status-title");
+    const statusDesc = document.getElementById("status-desc");
+
+    // Mobil və masaüstü klaviatura dəstəyi üçün gizli input
+    const hiddenInput = document.createElement("input");
+    hiddenInput.type = "text";
+    hiddenInput.autocomplete = "off";
+    hiddenInput.autocorrect = "off";
+    hiddenInput.autocapitalize = "characters";
+    hiddenInput.spellcheck = false;
+    hiddenInput.className = "hidden-capture";
+    document.body.appendChild(hiddenInput);
+
+    function showBanner(type, title, desc) {
+      statusBanner.classList.remove("hidden");
+      statusBannerInner.className = `banner ${type}`;
+      statusIcon.textContent = type === "success" ? "🎉" : type === "warning" ? "💡" : "ℹ️";
+      statusTitle.textContent = title;
+      statusDesc.textContent = desc;
+    }
+
+    function hideBanner() {
+      statusBanner.classList.add("hidden");
+    }
+
+    document.getElementById("status-close").addEventListener("click", hideBanner);
+
+    // Azərbaycan hərfləri düymələri
+    const azKeysContainer = document.getElementById("az-keys");
+    AZ_SPECIAL_CHARS.forEach((ch) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = ch;
+      btn.className = "az-key-btn";
+      btn.addEventListener("click", () => {
+        handleLetterInput(ch);
+        hiddenInput.focus({ preventScroll: true });
+      });
+      azKeysContainer.appendChild(btn);
+    });
+
+    function getActiveWord() {
+      if (!selectedCell) return null;
+      const cell = puzzle.grid[selectedCell.r][selectedCell.c];
+      if (!cell) return null;
+      let word = cell.words.find((w) => w.dir === activeDir);
+      if (!word && cell.words.length > 0) {
+        word = cell.words[0];
+        activeDir = word.dir;
+      }
+      return word;
+    }
+
+    function isCellInActiveWord(r, c) {
+      const activeWord = getActiveWord();
+      if (!activeWord) return false;
+      const dr = activeWord.dir === "across" ? 0 : 1;
+      const dc = activeWord.dir === "across" ? 1 : 0;
+      for (let i = 0; i < activeWord.answer.length; i++) {
+        if (activeWord.row + dr * i === r && activeWord.col + dc * i === c) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function selectWord(word) {
+      activeDir = word.dir;
+      const dr = word.dir === "across" ? 0 : 1;
+      const dc = word.dir === "across" ? 1 : 0;
+      let targetR = word.row;
+      let targetC = word.col;
+
+      for (let i = 0; i < word.answer.length; i++) {
+        const r = word.row + dr * i;
+        const c = word.col + dc * i;
+        if (!puzzle.grid[r][c].userVal) {
+          targetR = r;
+          targetC = c;
+          break;
+        }
+      }
+      selectedCell = { r: targetR, c: targetC };
+      renderAll();
+      hiddenInput.focus({ preventScroll: true });
+    }
+
+    function handleCellClick(r, c) {
+      const cell = puzzle.grid[r][c];
+      if (!cell) return;
+
+      if (selectedCell && selectedCell.r === r && selectedCell.c === c) {
+        if (cell.words.length > 1) {
+          activeDir = activeDir === "across" ? "down" : "across";
+        }
+      } else {
+        selectedCell = { r, c };
+        if (!cell.words.some((w) => w.dir === activeDir)) {
+          activeDir = cell.words[0].dir;
+        }
+      }
+
+      renderAll();
+      hiddenInput.focus({ preventScroll: true });
+    }
+
+    function moveCursor(step) {
+      const word = getActiveWord();
+      if (!word || !selectedCell) return;
+
+      const dr = word.dir === "across" ? 0 : 1;
+      const dc = word.dir === "across" ? 1 : 0;
+      const idx =
+        word.dir === "across"
+          ? selectedCell.c - word.col
+          : selectedCell.r - word.row;
+
+      const nextIdx = idx + step;
+      if (nextIdx >= 0 && nextIdx < word.answer.length) {
+        selectedCell = {
+          r: word.row + dr * nextIdx,
+          c: word.col + dc * nextIdx
+        };
+      }
+    }
+
+    function handleLetterInput(rawChar) {
+      if (!selectedCell) return;
+      const upper = toAzUpper(rawChar);
+      if (!AZ_ALLOWED_REGEX.test(upper)) return;
+
+      const cell = puzzle.grid[selectedCell.r][selectedCell.c];
+      if (!cell) return;
+
+      cell.userVal = upper;
+      cell.status = "neutral";
+
+      moveCursor(1);
+      renderAll();
+      checkCompletion();
+    }
+
+    function handleBackspace() {
+      if (!selectedCell) return;
+      const cell = puzzle.grid[selectedCell.r][selectedCell.c];
+      if (!cell) return;
+
+      if (cell.userVal) {
+        cell.userVal = "";
+        cell.status = "neutral";
+      } else {
+        moveCursor(-1);
+        const prevCell = puzzle.grid[selectedCell.r][selectedCell.c];
+        if (prevCell) {
+          prevCell.userVal = "";
+          prevCell.status = "neutral";
+        }
+      }
+      renderAll();
+    }
+
+    function handleArrowKey(key) {
+      if (!selectedCell) return;
+      let { r, c } = selectedCell;
+
+      if (key === "ArrowRight") {
+        if (activeDir !== "across" && puzzle.grid[r][c].words.some((w) => w.dir === "across")) {
+          activeDir = "across";
+        } else if (c + 1 < puzzle.cols && puzzle.grid[r][c + 1]) {
+          c += 1;
+        }
+      } else if (key === "ArrowLeft") {
+        if (activeDir !== "across" && puzzle.grid[r][c].words.some((w) => w.dir === "across")) {
+          activeDir = "across";
+        } else if (c - 1 >= 0 && puzzle.grid[r][c - 1]) {
+          c -= 1;
+        }
+      } else if (key === "ArrowDown") {
+        if (activeDir !== "down" && puzzle.grid[r][c].words.some((w) => w.dir === "down")) {
+          activeDir = "down";
+        } else if (r + 1 < puzzle.rows && puzzle.grid[r + 1][c]) {
+          r += 1;
+        }
+      } else if (key === "ArrowUp") {
+        if (activeDir !== "down" && puzzle.grid[r][c].words.some((w) => w.dir === "down")) {
+          activeDir = "down";
+        } else if (r - 1 >= 0 && puzzle.grid[r - 1][c]) {
+          r -= 1;
+        }
+      }
+
+      selectedCell = { r, c };
+      const newCell = puzzle.grid[r][c];
+      if (!newCell.words.some((w) => w.dir === activeDir)) {
+        activeDir = newCell.words[0].dir;
+      }
+      renderAll();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!selectedCell) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+        e.preventDefault();
+        handleArrowKey(e.key);
+        return;
+      }
+
+      if (e.key === "Backspace" || e.key === "Delete") {
+        e.preventDefault();
+        handleBackspace();
+        return;
+      }
+
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const idx = puzzle.words.findIndex((w) => w === getActiveWord());
+        const nextWord = puzzle.words[(idx + (e.shiftKey ? -1 + puzzle.words.length : 1)) % puzzle.words.length];
+        selectWord(nextWord);
+        return;
+      }
+
+      if (e.key.length === 1) {
+        const upper = toAzUpper(e.key);
+        if (AZ_ALLOWED_REGEX.test(upper)) {
+          e.preventDefault();
+          handleLetterInput(upper);
+        }
+      }
+    });
+
+    hiddenInput.addEventListener("input", (e) => {
+      const val = e.target.value;
+      if (val) {
+        const lastChar = val[val.length - 1];
+        handleLetterInput(lastChar);
+      }
+      e.target.value = "";
+    });
+
+    // Düymə əməliyyatları
+    document.getElementById("btn-toggle-dir").addEventListener("click", () => {
+      if (!selectedCell) return;
+      const cell = puzzle.grid[selectedCell.r][selectedCell.c];
+      if (cell && cell.words.length > 1) {
+        activeDir = activeDir === "across" ? "down" : "across";
+        renderAll();
+      }
+    });
+
+    document.getElementById("btn-check").addEventListener("click", () => {
+      let filledCount = 0;
+      let wrongCount = 0;
+
+      for (let r = 0; r < puzzle.rows; r++) {
+        for (let c = 0; c < puzzle.cols; c++) {
+          const cell = puzzle.grid[r][c];
+          if (!cell) continue;
+          if (cell.userVal) {
+            filledCount++;
+            if (cell.userVal === cell.solution) {
+              cell.status = "correct";
+            } else {
+              cell.status = "wrong";
+              wrongCount++;
+            }
+          } else {
+            cell.status = "neutral";
+          }
+        }
+      }
+
+      renderAll();
+
+      if (filledCount === 0) {
+        showBanner("info", "Hələ heç bir hərf yazılmayıb", "Yoxlamaq üçün əvvəlcə xanalara cavabları daxil edin.");
+      } else if (wrongCount === 0) {
+        const solvedWords = countSolvedWords();
+        if (solvedWords === puzzle.words.length) {
+          showBanner("success", "Təbriklər! Bütün krossvord düzgündür!", "Bütün 10 suala tam və səhvsiz cavab verdiniz.");
+        } else {
+          showBanner("success", "Yazılan hərflərin hamısı düzgündür!", `Hazırda ${solvedWords} / ${puzzle.words.length} söz tam hazırdır.`);
+        }
+      } else {
+        showBanner("warning", `${wrongCount} səhv hərf tapıldı`, "Qırmızı rənglə işarələnmiş xanaları yenidən nəzərdən keçirin.");
+      }
+    });
+
+    document.getElementById("btn-hint").addEventListener("click", () => {
+      if (!selectedCell) {
+        selectWord(puzzle.words[0]);
+      }
+      const cell = puzzle.grid[selectedCell.r][selectedCell.c];
+      if (!cell) return;
+
+      cell.userVal = cell.solution;
+      cell.status = "revealed";
+      moveCursor(1);
+      renderAll();
+      checkCompletion();
+    });
+
+    document.getElementById("btn-reveal").addEventListener("click", () => {
+      for (let r = 0; r < puzzle.rows; r++) {
+        for (let c = 0; c < puzzle.cols; c++) {
+          const cell = puzzle.grid[r][c];
+          if (cell) {
+            cell.userVal = cell.solution;
+            cell.status = "revealed";
+          }
+        }
+      }
+      hasCelebrated = true;
+      renderAll();
+      showBanner("info", "Bütün cavablar göstərildi", "Yenidən oynamaq üçün «Təmizlə» düyməsini sıxa bilərsiniz.");
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      for (let r = 0; r < puzzle.rows; r++) {
+        for (let c = 0; c < puzzle.cols; c++) {
+          const cell = puzzle.grid[r][c];
+          if (cell) {
+            cell.userVal = "";
+            cell.status = "neutral";
+          }
+        }
+      }
+      hasCelebrated = false;
+      hideBanner();
+      selectWord(puzzle.words[0]);
+    });
+
+    document.getElementById("btn-layout-regen").addEventListener("click", () => {
+      seedCounter++;
+      puzzle = generateCrossword(RAW_ENTRIES, seedCounter);
+      hasCelebrated = false;
+      hideBanner();
+      selectWord(puzzle.words[0]);
+    });
+
+    function isWordSolved(word) {
+      const dr = word.dir === "across" ? 0 : 1;
+      const dc = word.dir === "across" ? 1 : 0;
+      for (let i = 0; i < word.answer.length; i++) {
+        const cell = puzzle.grid[word.row + dr * i][word.col + dc * i];
+        if (cell.userVal !== cell.solution) return false;
+      }
+      return true;
+    }
+
+    function countSolvedWords() {
+      return puzzle.words.filter(isWordSolved).length;
+    }
+
+    function checkCompletion() {
+      const solved = countSolvedWords();
+      if (solved === puzzle.words.length && !hasCelebrated) {
+        hasCelebrated = true;
+        for (let r = 0; r < puzzle.rows; r++) {
+          for (let c = 0; c < puzzle.cols; c++) {
+            if (puzzle.grid[r][c]) {
+              puzzle.grid[r][c].status = "correct";
+            }
+          }
+        }
+        renderAll();
+        showBanner(
+          "success",
+          "Əla! Krossvordu uğurla tamamladınız!",
+          "Bütün 10 sualın cavabı düzgün tapıldı."
+        );
+      }
+    }
+
+    function renderGrid() {
+      const maxBoardPx = Math.min(window.innerWidth - 48, 620);
+      const cellPx = Math.max(24, Math.min(36, Math.floor(maxBoardPx / puzzle.cols)));
+
+      const table = document.createElement("div");
+      table.className = "cw-grid";
+      table.style.gridTemplateColumns = `repeat(${puzzle.cols}, ${cellPx}px)`;
+
+      for (let r = 0; r < puzzle.rows; r++) {
+        for (let c = 0; c < puzzle.cols; c++) {
+          const cell = puzzle.grid[r][c];
+          const div = document.createElement("div");
+          div.style.width = `${cellPx}px`;
+          div.style.height = `${cellPx}px`;
+
+          if (!cell) {
+            div.className = "cw-block";
+            table.appendChild(div);
+            continue;
+          }
+
+          const isSelected = selectedCell && selectedCell.r === r && selectedCell.c === c;
+          const inActiveWord = isCellInActiveWord(r, c);
+
+          const classes = ["cw-cell"];
+          if (cell.status === "correct") classes.push("status-correct");
+          else if (cell.status === "wrong") classes.push("status-wrong");
+          else if (cell.status === "revealed") classes.push("status-revealed");
+          else if (inActiveWord) classes.push("in-word");
+
+          if (isSelected) classes.push("selected");
+
+          div.className = classes.join(" ");
+          div.addEventListener("click", () => handleCellClick(r, c));
+
+          if (cell.number !== null) {
+            const numSpan = document.createElement("span");
+            numSpan.textContent = cell.number;
+            numSpan.className = "cw-num";
+            div.appendChild(numSpan);
+          }
+
+          const letterSpan = document.createElement("span");
+          letterSpan.textContent = cell.userVal;
+          letterSpan.style.fontSize = `${Math.max(12, Math.floor(cellPx * 0.54))}px`;
+          letterSpan.className = "cw-letter";
+          div.appendChild(letterSpan);
+
+          table.appendChild(div);
+        }
+      }
+
+      gridWrapper.innerHTML = "";
+      gridWrapper.appendChild(table);
+    }
+
+    function renderClues() {
+      const activeWord = getActiveWord();
+      const acrossWords = puzzle.words.filter((w) => w.dir === "across");
+      const downWords = puzzle.words.filter((w) => w.dir === "down");
+
+      acrossCountEl.textContent = `${acrossWords.length} sual`;
+      downCountEl.textContent = `${downWords.length} sual`;
+
+      function buildClueList(words, container) {
+        container.innerHTML = "";
+        words.forEach((w) => {
+          const isCurrent = activeWord && activeWord.id === w.id;
+          const solved = isWordSolved(w);
+
+          const li = document.createElement("li");
+          const classes = ["clue-item"];
+          if (isCurrent) classes.push("active");
+          else if (solved) classes.push("solved");
+          li.className = classes.join(" ");
+
+          li.addEventListener("click", () => selectWord(w));
+
+          const numBadge = document.createElement("span");
+          numBadge.textContent = w.number;
+          numBadge.className = "clue-num-badge";
+
+          const textWrap = document.createElement("div");
+          const clueSpan = document.createElement("span");
+          clueSpan.textContent = w.clue;
+          clueSpan.className = "clue-text-span";
+
+          const lenSpan = document.createElement("span");
+          lenSpan.textContent = `(${w.answer.length} hərf)`;
+          lenSpan.className = "clue-len";
+
+          textWrap.appendChild(clueSpan);
+          textWrap.appendChild(lenSpan);
+
+          li.appendChild(numBadge);
+          li.appendChild(textWrap);
+          container.appendChild(li);
+        });
+      }
+
+      buildClueList(acrossWords, acrossCluesEl);
+      buildClueList(downWords, downCluesEl);
+    }
+
+    function renderHeaderAndBar() {
+      const activeWord = getActiveWord();
+      if (activeWord) {
+        const dirLabel = activeWord.dir === "across" ? "ÜFÜQİ" : "ŞAQULİ";
+        activeBadgeEl.textContent = `${activeWord.number} ${dirLabel}`;
+        activeTextEl.textContent = `${activeWord.clue} (${activeWord.answer.length} hərf)`;
+      }
+
+      const solved = countSolvedWords();
+      progressTextEl.textContent = `${solved} / ${puzzle.words.length}`;
+    }
+
+    function renderAll() {
+      renderHeaderAndBar();
+      renderGrid();
+      renderClues();
+    }
+
+    window.addEventListener("resize", renderGrid);
+
+    window.onload = function () {
+      selectWord(puzzle.words[0]);
+    };
+  </script>
+</body>
+</html>
+```
